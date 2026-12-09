@@ -6,3 +6,11 @@
 //
 
 import Foundation
+
+struct ToggleTodoCompletionUseCase {
+    let repository: TodoRepository
+    
+    func execute(id: UUID) async throws -> TodoItem {
+        return try await repository.toggleTodoCompletion(id: id)
+    }
+}

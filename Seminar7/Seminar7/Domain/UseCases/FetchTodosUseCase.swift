@@ -6,3 +6,11 @@
 //
 
 import Foundation
+
+struct FetchTodosUseCase {
+    let repository: TodoRepository
+    
+    func execute() async throws -> [TodoItem] {
+        return try await repository.fetchTodos()
+    }
+}

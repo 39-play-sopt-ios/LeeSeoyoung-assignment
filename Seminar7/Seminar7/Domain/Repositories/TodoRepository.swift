@@ -6,3 +6,8 @@
 //
 
 import Foundation
+
+protocol TodoRepository {
+    func fetchTodos() async throws -> [TodoItem]
+    func toggleTodoCompletion(id: UUID) async throws -> TodoItem
+}
