@@ -8,11 +8,27 @@
 import SwiftUI
 
 struct TodoRowView: View {
+    let todo: TodoItem
+    let onToggle: () -> Void
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack(alignment: .center, spacing: 12) {
+            Button {
+                onToggle()
+            } label: {
+                Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(.mint)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            
+            Text(todo.title)
+                .fontWeight(.medium)
+                .foregroundStyle(todo.isCompleted ? .secondary : .primary)
+                .strikethrough(todo.isCompleted)
+            
+            Spacer()
+        }
+        .padding(12)
+        .animation(.bouncy, value: todo.isCompleted)
     }
-}
-
-#Preview {
-    TodoRowView()
 }

@@ -47,7 +47,7 @@ actor MockTodoService: TodoService {
     }
     
     func toggleTodoCompletion(id: String) async throws -> TodoDTO {
-        try await Task.sleep(for: .milliseconds(300))
+        try await Task.sleep(for: .milliseconds(100))
         guard let index = todos.firstIndex(where: { $0.id == id }) else {
             throw MockTodoServiceError.notFound
         }
